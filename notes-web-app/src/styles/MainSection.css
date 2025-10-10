@@ -1,0 +1,24 @@
+.icon {
+    vertical-align: sub;
+    margin-right: 10px;
+    color: #81818d;
+}
+
+.Main-section-item {
+    margin-bottom: 5px;
+}
+
+.Main-section-item:hover {
+    background-color: #333339;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.Main-section-item:focus{
+    background-color: #333339;
+    border-radius: 5px;
+}
+
+.icon-storage {
+    color: #f1f1fb;
+}

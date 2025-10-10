@@ -1,0 +1,88 @@
+.NavBar {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /*justify-content: start;*/
+    height: 100%;
+    width: 250px;
+    background-color: #262626;
+    border-right: 2px solid #333339;
+    overflow: auto;
+    /*overflow-x: hidden;*/
+}
+
+.NavBar-header {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box;
+}
+
+.NavBar-footer {
+    width: 100%;
+    margin-bottom: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box;
+}
+
+.NavBar-main-section {
+    height: 250px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box;
+}
+
+.NavBar-pined-section {
+    height: 250px;
+    width: 100%;
+    border-top: 1px solid #333339;
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box;
+
+}
+
+.NavBar-folders-section {
+    height: 250px;
+    width: 100%;
+    border-top: 1px solid #333339;
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box;
+
+}
+
+.NavBar-pined-section-title {
+    color: #81818d;
+    font-size: small;
+}
+
+.NavBar-folders-section-title {
+    color: #81818d;
+    font-size: small;
+}
+
+.circle-icon-1 {
+    color: #fb4f26 !important;
+    margin-right: 7px !important;
+}
+
+.circle-icon-2 {
+    color: #ffbc3d !important;
+    margin-right: 7px !important;
+}
+
+.circle-icon-3 {
+    color: #22c722 !important;
+    margin-right: 20px !important;
+}
+
+.plus-icon {
+    color: whitesmoke !important;
+}

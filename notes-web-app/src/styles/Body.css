@@ -1,0 +1,15 @@
+.Body{
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: #171717;
+}
+
+.Body-header{
+    display: flex;
+    flex-direction: row;
+}
+
+.Body-content {
+
+}

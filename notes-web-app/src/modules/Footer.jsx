@@ -1,0 +1,13 @@
+import { FaCog } from "react-icons/fa";
+import '../styles/Footer.css'
+
+function Footer() {
+    return (
+        <div className="Footer-item" tabIndex={0}>
+            <FaCog className="icon" size={15}/>Settings
+        </div>
+    )
+
+}
+
+export default Footer

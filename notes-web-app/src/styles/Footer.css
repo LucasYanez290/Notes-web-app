@@ -1,0 +1,14 @@
+.Footer-item {
+    color: #81818d;
+}
+
+.Footer-item:hover {
+    background-color: #333339;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.Footer-item:focus {
+    background-color: #333339;
+    border-radius: 5px;
+}

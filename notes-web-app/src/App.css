@@ -1,0 +1,19 @@
+.Template {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+
+#root {
+  /*max-width: 1280px;*/
+  height: 100vh;
+  text-align: center;
+  border: 2px solid #333339;
+  box-sizing: border-box;
+}
+
+.gap-filler {
+  color: transparent;
+  flex-grow: 1;
+}
