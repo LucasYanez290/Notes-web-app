@@ -5,12 +5,26 @@ import {useState} from "react";
 import '../styles/Header.css'
 
 
-function Header () {
+function Header ({route}) {
     const [currentIcon, setCurrentIcon] = useState('unpinned');
 
     const toggleIcon = () => {
         setCurrentIcon(prevIcon => (prevIcon === 'unpinned' ? 'pinned' : 'unpinned'));
     };
+
+    const showIcon = () => {
+        if( route === 'note') {
+            return (
+                <>
+                {currentIcon === 'unpinned' ? (
+                    <BsPinAngle className="icon pin-icon clickable-icon" size={17} title={"Pin Note"} onClick={toggleIcon} />
+                ) : (
+                    <BsPinAngleFill className="icon pin-icon clickable-icon" size={17} title={"Unpin Note"} onClick={toggleIcon} />
+                )}
+                </>
+            )
+        }
+    }
 
 
     return (
@@ -18,11 +32,7 @@ function Header () {
             <section className="Header-title-section">Ruta/de/navegacion</section>
             <span className="gap-filler"></span>
             <section className="Header-options-section">
-                {currentIcon === 'unpinned' ? (
-                    <BsPinAngle className="icon pin-icon clickable-icon" size={17} title={"Pin Note"} onClick={toggleIcon} />
-                ) : (
-                    <BsPinAngleFill className="icon pin-icon clickable-icon" size={17} title={"Unpin Note"} onClick={toggleIcon} />
-                )}
+                {showIcon()}
                 <MdOutlineMoreHoriz className="icon more-icon clickable-icon" size={20} />
                 <IoPersonCircle className="icon clickable-icon" size={27} />
             </section>

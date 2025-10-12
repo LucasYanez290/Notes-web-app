@@ -1,9 +1,15 @@
 .Page-body-content {
-    padding-top: 90px;
+    padding-top: 40px;
     display: flex;
     align-items: center;
     flex-direction: column;
 
+}
+
+.Page-body-content-note-snapshots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
 .Page-body-content-text {

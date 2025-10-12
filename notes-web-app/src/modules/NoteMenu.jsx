@@ -2,7 +2,7 @@ import '../styles/NoteMenu.css'
 import {LuArrowDownUp} from "react-icons/lu";
 import NoteSnapshot from './NoteSnapshot.jsx'
 
-function NoteMenu() {
+function NoteMenu({setRoute}) {
     return(
         <>
         <section className="Page-body-filters">
@@ -14,7 +14,15 @@ function NoteMenu() {
             </div>
         </section>
     <section className="Page-body-content">
-                <NoteSnapshot></NoteSnapshot>
+        <div className="Page-body-content-note-snapshots">
+            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
+            <NoteSnapshot></NoteSnapshot>
+            <NoteSnapshot></NoteSnapshot>
+            <NoteSnapshot></NoteSnapshot>
+            <NoteSnapshot></NoteSnapshot>
+            <NoteSnapshot></NoteSnapshot>
+        </div>
+
                 <span className="Page-body-content-text">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vulputate eros non nulla aliquet sollicitudin. Cras sit amet tempus odio. Ut malesuada molestie ante id dignissim. Morbi quis gravida risus. Proin finibus tellus eget nulla posuere efficitur. Nullam lectus dolor, pretium nec lectus eu, laoreet posuere tortor. Aliquam iaculis, est non sodales sollicitudin, leo dolor egestas lorem, eget luctus eros odio in sapien. Quisque malesuada, purus id pulvinar dictum, augue orci pellentesque mauris, quis dignissim purus turpis posuere neque. Nullam arcu augue, vehicula at posuere eu, scelerisque ac mauris. Morbi at mi non dolor mattis fringilla a ac metus. Integer vitae commodo sem. Phasellus at urna dapibus tortor mollis mollis. Sed vel felis tortor. Nunc accumsan leo eu lorem efficitur, mollis interdum sem auctor. Sed facilisis rhoncus ex.
 

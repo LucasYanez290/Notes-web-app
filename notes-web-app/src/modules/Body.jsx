@@ -1,12 +1,36 @@
 import '../styles/Body.css'
 import NoteMenu from './NoteMenu.jsx'
+import NoteOverview from './NoteOverview.jsx'
+import NoteCreation from "./NoteCreation.jsx";
 
-function Body () {
+function Body ({route, setRoute}) {
 
+    const updateRoute = () => {
+        switch (route){
+            case 'note' :
+              return  (<NoteOverview></NoteOverview>)
+            case 'folder' :
+                return (<NoteMenu setRoute={setRoute}></NoteMenu>)
+            case 'note-creation' :
+                return (<NoteCreation></NoteCreation>)
+            case '' :
+                return (
+                    <span className={"Landing-page"}>
+                        welcome this is your notes web app
+                    </span>
+                        )
+            default :
+                return (
+                    <span>
+                        404 not found
+                    </span>
+                )
+        }
+    }
 
     return (
         <div className="Page-body">
-            <NoteMenu></NoteMenu>
+            {updateRoute()}
         </div>
     )
 }

@@ -10,3 +10,12 @@
     max-width: 2000px;
 }
 
+.Landing-page {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100vh - 45px);
+    font-size: xx-large;
+}
+

@@ -2,17 +2,28 @@
     display: flex;
     flex-direction: column;
     border-bottom: 2px solid #ba2a2a;
-    border-radius: 10px;
-    background-color: #262626;
-    padding: 10px 10px;
+    border-radius: 15px;
+    background-color: #222222;
+    padding: 20px 15px;
     gap: 5px;
     height: 250px;
     width: 200px;
+    box-sizing: border-box;
+}
+
+.Note-snapshot-body:hover {
+    box-shadow: 6px 7px #333339;
+    cursor: pointer;
 }
 
 .Note-snapshot-content {
     color: #81818d;
     font-size: small;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .Note-snapshot-footer {
@@ -21,5 +32,10 @@
 }
 
 .Note-snapshot-title {
-    font-size: large;
+    font-size: larger;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

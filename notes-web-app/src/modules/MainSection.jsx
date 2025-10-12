@@ -4,10 +4,16 @@ import { VscFolderActive } from "react-icons/vsc";
 import { RxCountdownTimer } from "react-icons/rx";
 import '../styles/MainSection.css'
 
-function MainSection() {
+function MainSection({setRoute}) {
+
+    const router = () => {
+        setRoute('note-creation')
+    }
+
+
     return (
         <>
-            <div className="Main-section-item">
+            <div className="Main-section-item" onClick={router} tabIndex={0}>
                 <FiPlusCircle className="icon" size={20}/><span>New Note</span>
             </div>
             <div className="Main-section-item" tabIndex={0}>

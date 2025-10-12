@@ -7,12 +7,13 @@ import Body from './modules/Body.jsx'
 import Header from './modules/Header.jsx'
 
 function App() {
+    const [route,setRoute] = useState('')
 
   return (
       <>
-        <NavBar></NavBar>
-        <Header></Header>
-        <Body></Body>
+        <NavBar setRoute={setRoute}></NavBar>
+        <Header route={route}></Header>
+        <Body route={route} setRoute={setRoute}></Body>
       </>
   )
 }
