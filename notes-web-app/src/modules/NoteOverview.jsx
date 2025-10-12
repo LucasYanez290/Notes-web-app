@@ -1,6 +1,13 @@
 import '../styles/NoteOverview.css'
+import { FaPencilAlt } from "react-icons/fa";
 
-function NoteOverview() {
+function NoteOverview({setRoute}) {
+
+    const editNote = () => {
+        setRoute('note-creation');
+    }
+
+
     return (
         <section className="Note-overview-body">
             <div className="Note-overview-holder">
@@ -18,6 +25,9 @@ function NoteOverview() {
 
 
                 </section>
+            </div>
+            <div className="Note-overview-fixed-button" >
+                <FaPencilAlt className="pencil-icon" size={30} title="Edit Note" onClick={editNote}></FaPencilAlt>
             </div>
         </section>
     )

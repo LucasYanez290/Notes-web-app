@@ -8,11 +8,11 @@ function Body ({route, setRoute}) {
     const updateRoute = () => {
         switch (route){
             case 'note' :
-              return  (<NoteOverview></NoteOverview>)
+              return  (<NoteOverview setRoute={setRoute}></NoteOverview>)
             case 'folder' :
                 return (<NoteMenu setRoute={setRoute}></NoteMenu>)
             case 'note-creation' :
-                return (<NoteCreation></NoteCreation>)
+                return (<NoteCreation setRoute={setRoute}></NoteCreation>)
             case '' :
                 return (
                     <span className={"Landing-page"}>

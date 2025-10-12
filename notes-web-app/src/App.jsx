@@ -12,7 +12,7 @@ function App() {
   return (
       <>
         <NavBar setRoute={setRoute}></NavBar>
-        <Header route={route}></Header>
+        <Header route={route} setRoute={setRoute}></Header>
         <Body route={route} setRoute={setRoute}></Body>
       </>
   )

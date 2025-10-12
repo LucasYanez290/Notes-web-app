@@ -12,7 +12,9 @@
 }
 
 .Note-snapshot-body:hover {
-    box-shadow: 6px 7px #333339;
+    /*box-shadow: 6px 7px #333339;*/
+    /*background-color: #474646;*/
+    background-image: linear-gradient(to bottom, #3a3a3a, #222222);
     cursor: pointer;
 }
 

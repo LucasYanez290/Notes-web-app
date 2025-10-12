@@ -3,7 +3,7 @@ import '../styles/NoteSnapshot.css'
 function NoteSnapshot({setRoute}) {
 
     const router = () => {
-        setRoute('note')
+        setRoute('note');
     }
 
     return(

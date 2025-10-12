@@ -1,8 +1,10 @@
 import '../styles/NoteCreation.css'
 import {useEffect, useRef, useState} from "react";
+import { TiTick } from "react-icons/ti";
+import { ImCross } from "react-icons/im";
 
 
-function NoteCreation () {
+function NoteCreation ({setRoute}) {
 
     const [contentValue, setContentValue] = useState('');
     const textareaRefContent = useRef(null);
@@ -32,6 +34,10 @@ function NoteCreation () {
         setTitleValue(event.target.value);
     }
 
+    const router = () => {
+        setRoute('folder');
+    }
+
 
     return (
         <section className="Note-creation-body">
@@ -57,6 +63,12 @@ function NoteCreation () {
                         placeholder="Type here..."
                     />
                 </section>
+            </div>
+            <div className="Note-creation-creation-fixed-button">
+                <TiTick className="tick-icon" size={50} title="Create" onClick={router}></TiTick>
+            </div>
+            <div className="Note-creation-cancellation-fixed-button">
+                <ImCross className="cross-icon" size={30} title="Cancel" onClick={router}></ImCross>
             </div>
         </section>
     )

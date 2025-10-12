@@ -23,7 +23,7 @@
 .Note-creation-dates {
     color: #81818d;
     font-size: larger;
-    padding: 10px 0;
+    padding: 20px 0;
 }
 
 .Divider {
@@ -33,7 +33,7 @@
 }
 
 .Note-creation-content {
-    margin-top: 10px;
+    margin-top: 20px;
     font-size: larger;
     color: #cbcbcb;
 }
@@ -50,4 +50,43 @@
 }
 .Note-creation-input:focus {
     outline: 0;
+}
+
+.Note-creation-creation-fixed-button {
+    position: fixed;
+    bottom: 30px;
+    left: 280px;
+    border-radius: 50px;
+    background-color: #333339;
+}
+
+.Note-creation-cancellation-fixed-button {
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+    bottom: 100px;
+    left: 280px;
+    border-radius: 50px;
+    background-color: #333339;
+    width: 50px;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
+}
+
+.tick-icon {
+    color: #C8C8C8FF;
+}
+
+.cross-icon {
+    color: #c1c1c1;
+}
+
+.tick-icon:hover {
+    cursor: pointer;
+    /*color: #f1f1fb;*/
+}
+
+.cross-icon:hover {
+    cursor: pointer;
 }
