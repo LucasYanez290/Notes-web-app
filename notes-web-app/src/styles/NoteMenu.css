@@ -1,0 +1,43 @@
+.Page-body-content {
+    padding-top: 90px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+}
+
+.Page-body-content-text {
+    max-width: 900px;
+}
+
+.Page-body-filters {
+    display: flex;
+    flex-direction: row;
+    margin-top: 10px;
+    margin-left: 10px;
+    width: fit-content;
+}
+
+.Page-body-filter {
+    margin-left: 10px;
+    background-color: #1e1e1e;
+    border-radius: 15px;
+    padding: 0 15px;
+    border: 1px solid #81818d;
+}
+
+.Page-body-filter:hover {
+    background-color: #333339;
+    cursor: pointer;
+}
+
+.Page-body-filter:focus {
+    background-color: #df632e;
+    border: 1px solid #df632e;
+}
+
+.arrow-icon {
+    margin-left: 10px;
+    margin-right: 0;
+    color: #f1f1fb;
+}

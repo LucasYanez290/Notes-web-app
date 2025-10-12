@@ -4,14 +4,16 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import NavBar from './modules/NavBar.jsx'
 import Body from './modules/Body.jsx'
+import Header from './modules/Header.jsx'
 
 function App() {
 
   return (
-    <div className="Template">
+      <>
         <NavBar></NavBar>
+        <Header></Header>
         <Body></Body>
-    </div>
+      </>
   )
 }
 

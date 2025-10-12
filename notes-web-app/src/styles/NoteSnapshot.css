@@ -1,0 +1,25 @@
+.Note-snapshot-body {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 2px solid #ba2a2a;
+    border-radius: 10px;
+    background-color: #262626;
+    padding: 10px 10px;
+    gap: 5px;
+    height: 250px;
+    width: 200px;
+}
+
+.Note-snapshot-content {
+    color: #81818d;
+    font-size: small;
+}
+
+.Note-snapshot-footer {
+    color: #81818d;
+    font-size: small;
+}
+
+.Note-snapshot-title {
+    font-size: large;
+}

@@ -2,6 +2,10 @@
     color: #81818d;
 }
 
+.cog-icon {
+    margin-bottom: 2px;
+}
+
 .Footer-item:hover {
     background-color: #333339;
     border-radius: 5px;

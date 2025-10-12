@@ -1,15 +1,12 @@
-.Body{
+.Page-body{
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
     background-color: #171717;
+    margin-left: 250px;
+    padding-top: 45px;
+    height: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    max-width: 2000px;
 }
 
-.Body-header{
-    display: flex;
-    flex-direction: row;
-}
-
-.Body-content {
-
-}

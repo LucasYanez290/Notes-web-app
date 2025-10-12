@@ -1,0 +1,35 @@
+
+.Header{
+    display: flex;
+    flex-direction: row;
+    padding-top: 15px;
+    padding-left: 270px;
+    box-sizing: border-box;
+    height: 45px;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: #171717;
+    z-index: 98;
+}
+
+.Header-title-section {
+    color: #81818d;
+}
+
+
+.pin-icon {
+    color: #f1f1fb;
+    margin-bottom: 2px;
+}
+
+.more-icon {
+    color: #f1f1fb;
+}
+
+.clickable-icon:hover {
+    cursor: pointer;
+    background-color: #333339;
+    border-radius: 5px;
+}

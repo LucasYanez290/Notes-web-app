@@ -1,6 +1,7 @@
 import { FiPlusCircle } from "react-icons/fi";
 import { BsDatabaseFillUp } from "react-icons/bs";
 import { VscFolderActive } from "react-icons/vsc";
+import { RxCountdownTimer } from "react-icons/rx";
 import '../styles/MainSection.css'
 
 function MainSection() {
@@ -9,7 +10,10 @@ function MainSection() {
             <div className="Main-section-item">
                 <FiPlusCircle className="icon" size={20}/><span>New Note</span>
             </div>
-            <span className="gap-filler">hi</span>
+            <div className="Main-section-item" tabIndex={0}>
+                <RxCountdownTimer className="icon" size={20}/>Recent
+            </div>
+            <span className="gap-filler"></span>
             <div className="Main-section-item" tabIndex={0}>
                 <VscFolderActive className="icon-storage icon" size={20}/>Active Notes
             </div>

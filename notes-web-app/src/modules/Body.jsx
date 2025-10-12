@@ -1,16 +1,12 @@
 import '../styles/Body.css'
+import NoteMenu from './NoteMenu.jsx'
 
 function Body () {
-    return (
-        <div className="Body">
-            <header className="Body-header">
-                <section>title section</section>
-                <span className="gap-filler">hi</span>
-                <section>options section</section>
-            </header>
-            <section className="Body-content"> content
 
-            </section>
+
+    return (
+        <div className="Page-body">
+            <NoteMenu></NoteMenu>
         </div>
     )
 }

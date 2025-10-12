@@ -10,6 +10,10 @@
     border-right: 2px solid #333339;
     overflow: auto;
     /*overflow-x: hidden;*/
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 99;
 }
 
 .NavBar-header {
@@ -45,6 +49,7 @@
     padding-left: 10px;
     padding-right: 10px;
     box-sizing: border-box;
+    padding-top: 5px;
 
 }
 
@@ -55,7 +60,7 @@
     padding-left: 10px;
     padding-right: 10px;
     box-sizing: border-box;
-
+    padding-top: 5px;
 }
 
 .NavBar-pined-section-title {
@@ -67,6 +72,13 @@
     color: #81818d;
     font-size: small;
 }
+
+.NavBar-folders-section-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
 
 .circle-icon-1 {
     color: #fb4f26 !important;
@@ -85,4 +97,10 @@
 
 .plus-icon {
     color: whitesmoke !important;
+}
+
+.plus-icon:hover {
+    background-color: #333339;
+    border-radius: 5px;
+    cursor: pointer;
 }
