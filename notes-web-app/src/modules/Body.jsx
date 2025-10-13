@@ -3,16 +3,16 @@ import NoteMenu from './NoteMenu.jsx'
 import NoteOverview from './NoteOverview.jsx'
 import NoteCreation from "./NoteCreation.jsx";
 
-function Body ({route, setRoute}) {
+function Body ({route, setRoute, currentFolder}) {
 
     const updateRoute = () => {
         switch (route){
             case 'note' :
               return  (<NoteOverview setRoute={setRoute}></NoteOverview>)
             case 'folder' :
-                return (<NoteMenu setRoute={setRoute}></NoteMenu>)
+                return (<NoteMenu setRoute={setRoute} currentFolder={currentFolder}></NoteMenu>)
             case 'note-creation' :
-                return (<NoteCreation setRoute={setRoute}></NoteCreation>)
+                return (<NoteCreation setRoute={setRoute} currentFolder={currentFolder}></NoteCreation>)
             case '' :
                 return (
                     <span className={"Landing-page"}>

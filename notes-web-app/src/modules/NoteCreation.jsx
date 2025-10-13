@@ -4,7 +4,7 @@ import { TiTick } from "react-icons/ti";
 import { ImCross } from "react-icons/im";
 
 
-function NoteCreation ({setRoute}) {
+function NoteCreation ({setRoute, currentFolder}) {
 
     const [contentValue, setContentValue] = useState('');
     const textareaRefContent = useRef(null);
@@ -38,11 +38,24 @@ function NoteCreation ({setRoute}) {
         setRoute('folder');
     }
 
+    const createNote = () => {
+        if( titleValue.trim() !== '' && contentValue.trim() !== '' ){
+            currentFolder.notes.push(
+                {
+                    title: titleValue,
+                    content: contentValue,
+                });
+            setRoute('folder');
+        } else {
+            alert("Notes must have content");
+        }
+    }
+
 
     return (
         <section className="Note-creation-body">
             <div className="Note-creation-holder">
-                <section>tags</section>
+                <section> tags</section>
                 <section className="Note-creation-title">
                     <textarea className="Note-creation-input"
                               ref={textareaRefTitle}
@@ -64,11 +77,11 @@ function NoteCreation ({setRoute}) {
                     />
                 </section>
             </div>
-            <div className="Note-creation-creation-fixed-button">
-                <TiTick className="tick-icon" size={50} title="Create" onClick={router}></TiTick>
+            <div className="Note-creation-creation-fixed-button" onClick={createNote}>
+                <TiTick className="tick-icon" size={50} title="Create" ></TiTick>
             </div>
-            <div className="Note-creation-cancellation-fixed-button">
-                <ImCross className="cross-icon" size={30} title="Cancel" onClick={router}></ImCross>
+            <div className="Note-creation-cancellation-fixed-button" onClick={router}>
+                <ImCross className="cross-icon" size={30} title="Cancel" ></ImCross>
             </div>
         </section>
     )

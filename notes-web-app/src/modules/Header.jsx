@@ -6,7 +6,7 @@ import { HiMiniTrash } from "react-icons/hi2";
 import '../styles/Header.css'
 
 
-function Header ({route, setRoute}) {
+function Header ({route, setRoute, directoryPath}) {
     const [currentIcon, setCurrentIcon] = useState('unpinned');
 
     const toggleIcon = () => {
@@ -30,13 +30,17 @@ function Header ({route, setRoute}) {
                     <HiMiniTrash className="icon clickable-icon trash-icon" size={20} title="Delete Note" onClick={router}></HiMiniTrash>
                 </>
             )
+        } else if( route === 'folder') {
+            return (
+                <HiMiniTrash className="icon clickable-icon trash-icon" size={20} title="Delete folder" onClick={router}></HiMiniTrash>
+            )
         }
     }
 
 
     return (
         <header className="Header">
-            <section className="Header-title-section">Ruta/de/navegacion</section>
+            <section className="Header-title-section">{directoryPath}</section>
             <span className="gap-filler"></span>
             <section className="Header-options-section">
                 {showIcon()}

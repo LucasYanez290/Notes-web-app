@@ -1,0 +1,20 @@
+.User-folder {
+    font-size: small;
+    width: 100%;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 10px;
+}
+
+.User-folder:hover{
+    background-color: #333339;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.User-folder:focus {
+    background-color: #333339;
+    border-radius: 5px;
+}

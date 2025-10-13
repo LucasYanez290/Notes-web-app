@@ -60,6 +60,10 @@
     background-color: #333339;
 }
 
+.Note-creation-creation-fixed-button {
+    cursor: pointer;
+}
+
 .Note-creation-cancellation-fixed-button {
     display: flex;
     flex-direction: row;
@@ -74,19 +78,16 @@
     align-items: center;
 }
 
+
+.Note-creation-cancellation-fixed-button:hover {
+    cursor: pointer;
+}
+
+
 .tick-icon {
     color: #C8C8C8FF;
 }
 
 .cross-icon {
     color: #c1c1c1;
-}
-
-.tick-icon:hover {
-    cursor: pointer;
-    /*color: #f1f1fb;*/
-}
-
-.cross-icon:hover {
-    cursor: pointer;
 }

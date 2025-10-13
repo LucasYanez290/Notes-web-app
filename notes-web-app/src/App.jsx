@@ -8,12 +8,16 @@ import Header from './modules/Header.jsx'
 
 function App() {
     const [route,setRoute] = useState('')
+    const [userFolders, setUserFolders] = useState([]);
+    const [directoryPath, setDirectoryPath] = useState([]);
+    const [currentFolder, setCurrentFolder] = useState({});
 
   return (
       <>
-        <NavBar setRoute={setRoute}></NavBar>
-        <Header route={route} setRoute={setRoute}></Header>
-        <Body route={route} setRoute={setRoute}></Body>
+        <NavBar setRoute={setRoute} userFolders={userFolders} setUserFolders={setUserFolders}
+                setDirectoryPath={setDirectoryPath} setCurrentFolder={setCurrentFolder}></NavBar>
+        <Header route={route} setRoute={setRoute} directoryPath={directoryPath}></Header>
+        <Body route={route} setRoute={setRoute} currentFolder={currentFolder}></Body>
       </>
   )
 }

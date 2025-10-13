@@ -43,18 +43,18 @@
 }
 
 .NavBar-pined-section {
-    height: 250px;
+    display: flex;
+    flex-direction: column;
+    /*min-height: 150px;*/
     width: 100%;
     border-top: 1px solid #333339;
     padding-left: 10px;
     padding-right: 10px;
     box-sizing: border-box;
     padding-top: 5px;
-
 }
 
 .NavBar-folders-section {
-    height: 250px;
     width: 100%;
     border-top: 1px solid #333339;
     padding-left: 10px;
@@ -66,6 +66,7 @@
 .NavBar-pined-section-title {
     color: #81818d;
     font-size: small;
+    margin-bottom: 5px;
 }
 
 .NavBar-folders-section-title {
@@ -80,6 +81,26 @@
     margin-bottom: 5px;
 }
 
+.NavBar-folders-section-folder-creation:hover {
+    background-color: #333339;
+    border-radius: 5px;
+}
+
+.NavBar-folders-section-folder-creation:focus {
+    background-color: #333339;
+    border-radius: 5px;
+}
+
+.NavBar-folders-section-folder-creation:focus-within {
+    background-color: #333339;
+    border-radius: 5px;
+}
+
+.NavBar-folders-section-text-input {
+    outline: none;
+    border: 0;
+    background-color: transparent;
+}
 
 .circle-icon-1 {
     color: #fb4f26 !important;

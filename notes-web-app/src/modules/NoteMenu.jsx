@@ -1,8 +1,9 @@
 import '../styles/NoteMenu.css'
 import {LuArrowDownUp} from "react-icons/lu";
 import NoteSnapshot from './NoteSnapshot.jsx'
+import NotesSnapshots from "./NotesSnapshots.jsx";
 
-function NoteMenu({setRoute}) {
+function NoteMenu({setRoute, currentFolder}) {
     return(
         <>
         <section className="Page-body-filters">
@@ -15,24 +16,7 @@ function NoteMenu({setRoute}) {
         </section>
     <section className="Page-body-content">
         <div className="Page-body-content-note-snapshots">
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
-            <NoteSnapshot setRoute={setRoute}></NoteSnapshot>
+            <NotesSnapshots setRoute={setRoute} currentNotes={currentFolder.notes}></NotesSnapshots>
         </div>
 
 

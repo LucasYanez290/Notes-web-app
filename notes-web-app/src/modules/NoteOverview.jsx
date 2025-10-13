@@ -26,8 +26,8 @@ function NoteOverview({setRoute}) {
 
                 </section>
             </div>
-            <div className="Note-overview-fixed-button" >
-                <FaPencilAlt className="pencil-icon" size={30} title="Edit Note" onClick={editNote}></FaPencilAlt>
+            <div className="Note-overview-fixed-button" onClick={editNote}>
+                <FaPencilAlt className="pencil-icon" size={30} title="Edit Note" ></FaPencilAlt>
             </div>
         </section>
     )

@@ -1,6 +1,6 @@
 import '../styles/NoteSnapshot.css'
 
-function NoteSnapshot({setRoute}) {
+function NoteSnapshot({setRoute, note}) {
 
     const router = () => {
         setRoute('note');
@@ -9,10 +9,10 @@ function NoteSnapshot({setRoute}) {
     return(
         <div className="Note-snapshot-body" onClick={router}>
             <span className="Note-snapshot-title">
-            Proin eu arcu sit amet magna sodales lobortis quis ac metus. Mauris finibus dignissim quam ac tris
+                {note.title}
             </span>
             <span className="Note-snapshot-content">
-            Proin eu arcu sit amet magna sodales lobortis quis ac metus. Mauris finibus dignissim quam ac tristique. Morbi eget maximus massa, at gravida lorem. Maecenas aliquam dolor ligula, vel consequat velit aliquam ac. Aliquam gravida odio ac diam aliquam pellentesque. Class aptent taciti sociosqu ad litora torqu
+                {note.content}
             </span>
             <span className="gap-filler"></span>
             <span className="Note-snapshot-footer">

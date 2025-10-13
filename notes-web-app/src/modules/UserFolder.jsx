@@ -1,0 +1,23 @@
+import '../styles/UserFolder.css'
+import { FaFolder } from "react-icons/fa6";
+import {useState} from "react";
+
+
+function UserFolder({setRoute,folder,setDirectoryPath, setCurrentFolder}) {
+
+    const router = () => {
+        setRoute('folder');
+        setDirectoryPath([folder.name]);
+        setCurrentFolder(folder);
+    }
+
+    return (
+        <span className="User-folder" tabIndex={0} onClick={router}>
+            <FaFolder className="icon" size={15}></FaFolder>
+            {folder.name}
+        </span>
+
+    )
+}
+
+export default UserFolder

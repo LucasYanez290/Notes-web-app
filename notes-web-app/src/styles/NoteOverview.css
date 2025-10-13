@@ -52,11 +52,11 @@
     align-items: center;
 }
 
+.Note-overview-fixed-button {
+    cursor: pointer;
+}
+
 .pencil-icon {
     color: #C8C8C8FF;
     vertical-align: center;
-}
-
-.pencil-icon:hover {
-    cursor: pointer;
 }
