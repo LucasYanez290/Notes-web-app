@@ -1,19 +1,27 @@
 import '../styles/UserPins.css'
 import { PiNoteFill } from "react-icons/pi";
 
-function UserPins({setRoute}) {
+function UserPins({setRoute, pinnedNotes, setCurrentNote, setCurrentIcon}) {
 
-    const router = () => {
-        setRoute('note');
+    const router = (note) => {
+        setRoute({route:'note'});
+        setCurrentNote(note)
+        setCurrentIcon((note.pinned) ? 'pinned' : 'unpinned')
     }
+
+    const pins = pinnedNotes.map((note) =>  (
+        <span key={note.id} className="User-pins-pinned-note" tabIndex={0} onClick={()=>router(note)}>
+            <PiNoteFill className="icon note-icon" size={18}></PiNoteFill>
+            {note.title}
+        </span>
+        )
+    )
 
 
     return(
-
-        <span className="User-pins-pinned-note" tabIndex={0} onClick={router}>
-            <PiNoteFill className="icon note-icon" size={18}></PiNoteFill>
-            My Pinned Note</span>
-
+        <>
+        {pins}
+        </>
     )
 }
 

@@ -1,9 +1,11 @@
 import '../styles/NoteSnapshot.css'
 
-function NoteSnapshot({setRoute, note}) {
+function NoteSnapshot({setRoute, note, setCurrentNote, setCurrentIcon}) {
 
     const router = () => {
-        setRoute('note');
+        setRoute({route:'note'});
+        setCurrentNote(note)
+        setCurrentIcon((note.pinned) ? 'pinned' : 'unpinned')
     }
 
     return(
@@ -16,7 +18,7 @@ function NoteSnapshot({setRoute, note}) {
             </span>
             <span className="gap-filler"></span>
             <span className="Note-snapshot-footer">
-                Mar 15, 2025
+                {`${note.dateCreated.toDateString()}`}
             </span>
         </div>
     )

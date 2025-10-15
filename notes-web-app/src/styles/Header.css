@@ -20,6 +20,7 @@
 
 
 .pin-icon {
+    user-select: none;
     color: #f1f1fb;
     margin-bottom: 2px;
 }

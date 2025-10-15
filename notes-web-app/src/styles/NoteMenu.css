@@ -25,6 +25,7 @@
 }
 
 .Page-body-filter {
+    user-select: none;
     margin-left: 10px;
     background-color: #1e1e1e;
     border-radius: 15px;
@@ -37,7 +38,7 @@
     cursor: pointer;
 }
 
-.Page-body-filter:focus {
+.Page-body-filter:active {
     background-color: #df632e;
     border: 1px solid #df632e;
 }

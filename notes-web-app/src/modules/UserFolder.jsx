@@ -6,7 +6,7 @@ import {useState} from "react";
 function UserFolder({setRoute,folder,setDirectoryPath, setCurrentFolder}) {
 
     const router = () => {
-        setRoute('folder');
+        setRoute({route:'folder'});
         setDirectoryPath([folder.name]);
         setCurrentFolder(folder);
     }

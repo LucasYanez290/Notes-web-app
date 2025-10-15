@@ -22,3 +22,16 @@
 .icon-storage {
     color: #f1f1fb;
 }
+
+.disabled {
+    color: #81818d !important;
+}
+.disabled:hover{
+    background-color: inherit !important;
+    border-radius: initial !important;
+    cursor: initial !important;
+}
+.disabled:focus{
+    border-radius: initial !important;
+    background-color: initial !important;
+}

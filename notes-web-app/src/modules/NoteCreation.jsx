@@ -1,15 +1,25 @@
 import '../styles/NoteCreation.css'
-import {useEffect, useRef, useState} from "react";
+import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import { TiTick } from "react-icons/ti";
 import { ImCross } from "react-icons/im";
 
 
-function NoteCreation ({setRoute, currentFolder}) {
+function NoteCreation ({setRoute, currentFolder, currenNote, setDirectoryPath}) {
 
     const [contentValue, setContentValue] = useState('');
     const textareaRefContent = useRef(null);
     const [titleValue, setTitleValue] = useState('');
     const textareaRefTitle = useRef(null);
+
+    useLayoutEffect(() => {
+        setTitleValue(currenNote.title)
+        setContentValue(currenNote.content)
+    }, [])
+
+    useEffect(() => {
+        setTitleValue(currenNote.title)
+        setContentValue(currenNote.content)
+    }, [currenNote]);
 
     useEffect(() => {
         if (textareaRefContent.current) {
@@ -35,20 +45,38 @@ function NoteCreation ({setRoute, currentFolder}) {
     }
 
     const router = () => {
-        setRoute('folder');
+        setTitleValue('')
+        setContentValue('')
+        setDirectoryPath([
+            currentFolder.name
+        ])
+        setRoute({route:'folder'});
     }
 
     const createNote = () => {
         if( titleValue.trim() !== '' && contentValue.trim() !== '' ){
             currentFolder.notes.push(
                 {
+                    id: Number(`${currentFolder.id}`+ "." + `${currentFolder.notes.length}`),
                     title: titleValue,
                     content: contentValue,
+                    pinned: false,
+                    parentFolderID: currentFolder.id,
+                    parentFolderName: currentFolder.name,
+                    dateCreated: new Date(),
+                    lastModified: new Date()
                 });
-            setRoute('folder');
+            router()
         } else {
             alert("Notes must have content");
         }
+    }
+
+    const modifyNote = () => {
+        currenNote.title = titleValue
+        currenNote.content = contentValue
+        currenNote.lastModified = new Date()
+        router()
     }
 
 
@@ -77,8 +105,8 @@ function NoteCreation ({setRoute, currentFolder}) {
                     />
                 </section>
             </div>
-            <div className="Note-creation-creation-fixed-button" onClick={createNote}>
-                <TiTick className="tick-icon" size={50} title="Create" ></TiTick>
+            <div className="Note-creation-creation-fixed-button" onClick={(currenNote.title !== '') ? modifyNote : createNote}>
+                <TiTick className="tick-icon" size={50} title={(currenNote.title !== '') ? "modify" : "create" } ></TiTick>
             </div>
             <div className="Note-creation-cancellation-fixed-button" onClick={router}>
                 <ImCross className="cross-icon" size={30} title="Cancel" ></ImCross>

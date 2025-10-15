@@ -10,10 +10,7 @@ import { FaFolder } from "react-icons/fa6";
 import {useEffect, useRef, useState} from "react";
 import UserFolders from "./UserFolders.jsx";
 
-function NavBar ({setRoute, userFolders, setUserFolders, setDirectoryPath, setCurrentFolder}) {
-
-
-    /*const [foldersDictionary, setFoldersDictionary] = useState({});*/
+function NavBar ({setRoute, userFolders, setUserFolders, setDirectoryPath, setCurrentFolder, currentFolder, pinnedNotes, setCurrentNote, setCurrentIcon}) {
 
     const [display, setDisplay] = useState(false);
     const [newFolder, setNewFolder] = useState('');
@@ -31,13 +28,9 @@ function NavBar ({setRoute, userFolders, setUserFolders, setDirectoryPath, setCu
                     {
                         id:userFolders.length,
                         name: newFolder,
-                        notes: [{title:"asas",content:"saafsdf"}]
+                        notes: []
                     }
                 ]);
-            /*    setFoldersDictionary(prevDictionary => ({
-                    ...prevDictionary,
-                        [userFolders.length]: [{title:"aosdkp",content:"asdas"}]
-                }))*/
             }else {
                 alert("Folders must have a name");
             }
@@ -64,7 +57,6 @@ function NavBar ({setRoute, userFolders, setUserFolders, setDirectoryPath, setCu
     }, [display]);
 
 
-
     return (
     <div className="NavBar">
         <header className="NavBar-header">
@@ -73,12 +65,12 @@ function NavBar ({setRoute, userFolders, setUserFolders, setDirectoryPath, setCu
             <FaCircle className="circle-icon-3 icon" size={15}/>
             <PiBookOpenText className="icon" size={20}/></header>
         <section className="NavBar-main-section">
-            <MainSection setRoute={setRoute}></MainSection>
+            <MainSection setRoute={setRoute} currentFolder={currentFolder} setCurrentNote={setCurrentNote} setDirectoryPath={setDirectoryPath}></MainSection>
         </section>
 
         <section className="NavBar-pined-section">
             <span className="NavBar-pined-section-title">Pinned Notes</span>
-            <UserPins setRoute={setRoute}></UserPins>
+            <UserPins setRoute={setRoute} pinnedNotes={pinnedNotes} setCurrentNote={setCurrentNote} setCurrentIcon={setCurrentIcon}></UserPins>
         </section>
 
         <section className="NavBar-folders-section">
