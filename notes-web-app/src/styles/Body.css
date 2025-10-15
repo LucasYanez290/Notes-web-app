@@ -12,6 +12,7 @@
 
 .Landing-page {
     text-align: center;
+    align-items: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -19,3 +20,11 @@
     font-size: xx-large;
 }
 
+@media (max-width: 1235px) {
+    .Page-body {
+        margin-left: 0;
+        padding-left: 15px;
+        padding-top: 75px;
+        padding-right: 15px;
+    }
+}

@@ -15,7 +15,19 @@
 }
 
 .Header-title-section {
+    display: flex;
     color: #81818d;
+}
+
+.Header-title-section-directory-path {
+    max-width: 850px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.Header-options-section {
+    display: flex;
 }
 
 
@@ -38,4 +50,38 @@
 .trash-icon {
     color: #cbcbcb;
     vertical-align: text-top;
+}
+
+.menu-icon {
+    display: none;
+}
+
+@media (max-width: 1235px) {
+    .Header {
+        padding-left: 20px;
+    }
+
+    .menu-icon {
+        display: initial;
+        vertical-align: center;
+        color: #cbcbcb;
+    }
+
+    .Header-title-section-directory-path {
+        position: fixed;
+        height: 30px;
+        top: 45px;
+        left: 0;
+        padding: 0 25px;
+        width: 100%;
+        align-items: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        background-color: #171717;
+        z-index: 98;
+        max-width: initial;
+        box-sizing: border-box;
+        text-align: left;
+    }
 }

@@ -26,6 +26,7 @@
     -webkit-line-clamp: 5;
     overflow: hidden;
     text-overflow: ellipsis;
+    word-wrap: break-word;
 }
 
 .Note-snapshot-footer {
@@ -40,4 +41,12 @@
     -webkit-line-clamp: 2;
     overflow: hidden;
     text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+
+@media (max-width: 460px) {
+    .Note-snapshot-body {
+        width: 40vw;
+        min-width: 130px;
+    }
 }

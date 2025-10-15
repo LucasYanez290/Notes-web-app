@@ -48,3 +48,18 @@
     margin-right: 0;
     color: #f1f1fb;
 }
+
+@media (max-width: 900px) {
+    .Page-body-content-note-snapshots {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 670px) {
+    .Page-body-content-note-snapshots {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+}
+

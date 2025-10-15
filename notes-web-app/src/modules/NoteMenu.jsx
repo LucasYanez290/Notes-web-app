@@ -6,32 +6,52 @@ import {useEffect, useState} from "react";
 
 function NoteMenu({setRoute, currentFolder, setCurrentNote, setCurrentIcon, directoryPath}) {
     const [currentNotes, setCurrentNotes] = useState([])
-    const [filterMode, setFilterMode] = useState(true)
+    const [nameFilterMode, setNameFilterMode] = useState(true)
+    const [dateFilterMode, setDateFilterMode] = useState(true)
 
     useEffect(() => {
         setCurrentNotes(currentFolder.notes)
-        setFilterMode(true)
+        setNameFilterMode(true)
+        setDateFilterMode(true)
     }, [directoryPath]);
 
-    const orderName = () => {
-        if(filterMode){
+    const orderByName = () => {
+        if(nameFilterMode){
             const sortedNotes = currentFolder.notes.toSorted((a, b) => a.title.localeCompare(b.title))
             setCurrentNotes(sortedNotes)
         } else {
             const sortedNotes = currentFolder.notes.toSorted((a, b) => b.title.localeCompare(a.title))
             setCurrentNotes(sortedNotes)
         }
-        setFilterMode(!filterMode)
-
+        setNameFilterMode(!nameFilterMode)
     }
+
+    const orderByDate = () => {
+        if(dateFilterMode) {
+            const sortedNotes = currentFolder.notes.toSorted(function (a, b) {
+                return new Date(b.dateCreated) - new Date(a.dateCreated);
+            })
+            setCurrentNotes(sortedNotes)
+        } else {
+            const sortedNotes = currentFolder.notes.toSorted(function (a, b) {
+                return new Date(a.dateCreated) - new Date(b.dateCreated);
+            })
+            setCurrentNotes(sortedNotes)
+        }
+
+        setDateFilterMode(!dateFilterMode)
+    }
+
+
+
 
     return(
         <>
         <section className="Page-body-filters">
-            <div className="Page-body-filter" tabIndex={0} onClick={orderName}>Aa {(!filterMode) ? 'asc' : 'desc'}
+            <div className="Page-body-filter" tabIndex={0} onClick={orderByName}>Name
                 <LuArrowDownUp className="icon arrow-icon" size={17} />
             </div>
-            <div className="Page-body-filter disabled" tabIndex={0}>Date
+            <div className="Page-body-filter" tabIndex={0} onClick={orderByDate}>Date
                 <LuArrowDownUp className="icon arrow-icon" size={17} />
             </div>
         </section>

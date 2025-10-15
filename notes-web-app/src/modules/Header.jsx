@@ -1,13 +1,14 @@
 import {BsPinAngle, BsPinAngleFill} from "react-icons/bs";
 import {MdOutlineMoreHoriz} from "react-icons/md";
 import {IoPersonCircle} from "react-icons/io5";
-import {useEffect, useState} from "react";
 import { HiMiniTrash } from "react-icons/hi2";
 import '../styles/Header.css'
+import {folderIcon} from '../Utils/UsefulIcons.jsx'
+import { IoMenu } from "react-icons/io5";
 
 
 function Header ({route, setRoute, directoryPath, currentNote, currentIcon, setCurrentIcon, setPinnedNotes, pinnedNotes, userFolders
-                     , setUserFolders, currentFolder, setCurrentFolder}) {
+                     , setUserFolders, currentFolder, setCurrentFolder, setDirectoryPath, setDisplayNavBar}) {
 
     const toggleIcon = () => {
         if (!currentNote.pinned){
@@ -30,7 +31,6 @@ function Header ({route, setRoute, directoryPath, currentNote, currentIcon, setC
     };
 
     const noteRouter = () => {
-
         if(confirm("Are you sure, note will be deleted permanently")){
             setRoute({route:'folder'});
             const parentFolder = userFolders.find((folder) => {
@@ -42,6 +42,10 @@ function Header ({route, setRoute, directoryPath, currentNote, currentIcon, setC
                 return note !== currentNote
             })
             setPinnedNotes(newPinnedNotes)
+            setDirectoryPath([
+                folderIcon,
+                parentFolder.name
+            ])
         }
 
     }
@@ -62,10 +66,15 @@ function Header ({route, setRoute, directoryPath, currentNote, currentIcon, setC
 
             if(userFolders.length > 1){
                 setCurrentFolder(newUserFolders[0])
+                setDirectoryPath([
+                    folderIcon,
+                    newUserFolders[0].name
+                ])
                 setRoute({route:'folder'});
             } else {
                 setCurrentFolder({name:null})
                 setRoute({route:''})
+                setDirectoryPath(['Home'])
             }
         }
     }
@@ -91,15 +100,24 @@ function Header ({route, setRoute, directoryPath, currentNote, currentIcon, setC
 
     }
 
+    const showNavBar = () => {
+        setDisplayNavBar(true)
+    }
+
 
     return (
         <header className="Header">
-            <section className="Header-title-section">{directoryPath}</section>
+            <section className="Header-title-section">
+                <IoMenu className="icon menu-icon clickable-icon" size={30} onClick={showNavBar} />
+                <span className="Header-title-section-directory-path">
+                {directoryPath}
+                </span>
+            </section>
             <span className="gap-filler"></span>
             <section className="Header-options-section">
                 {showIcon()}
-                <MdOutlineMoreHoriz className="icon more-icon clickable-icon" size={20} />
-                <IoPersonCircle className="icon clickable-icon" size={27} />
+                <MdOutlineMoreHoriz className="icon more-icon clickable-icon disabled" size={20} />
+                <IoPersonCircle className="icon clickable-icon disabled" size={27} />
             </section>
         </header>
     )

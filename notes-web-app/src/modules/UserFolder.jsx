@@ -1,13 +1,13 @@
 import '../styles/UserFolder.css'
 import { FaFolder } from "react-icons/fa6";
-import {useState} from "react";
+import {folderIcon} from '../Utils/UsefulIcons.jsx'
 
 
 function UserFolder({setRoute,folder,setDirectoryPath, setCurrentFolder}) {
 
     const router = () => {
         setRoute({route:'folder'});
-        setDirectoryPath([folder.name]);
+        setDirectoryPath([folderIcon,folder.name]);
         setCurrentFolder(folder);
     }
 

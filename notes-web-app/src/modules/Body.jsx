@@ -31,7 +31,17 @@ function Body ({route, setRoute, currentFolder, currentNote, setCurrentNote, set
             case '' :
                 return (
                     <span className={"Landing-page"}>
-                        welcome this is your notes web app
+                        <h3>welcome this is your notes web app!</h3>
+
+                        <h5>
+                            To create a Note please first create a folder by clicking the plus icon under My Folders.
+                        </h5>
+
+                        <h5>
+                            Select the folder where your note will be created then click on New Note.
+                        </h5>
+
+
                     </span>
                         )
 

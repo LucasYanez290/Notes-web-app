@@ -3,6 +3,7 @@ import { BsDatabaseFillUp } from "react-icons/bs";
 import { VscFolderActive } from "react-icons/vsc";
 import { RxCountdownTimer } from "react-icons/rx";
 import '../styles/MainSection.css'
+import {folderIcon,noteIcon, backslash} from '../Utils/UsefulIcons.jsx'
 
 function MainSection({setRoute, currentFolder, setCurrentNote, setDirectoryPath}) {
 
@@ -13,8 +14,10 @@ function MainSection({setRoute, currentFolder, setCurrentNote, setDirectoryPath}
                     setRoute({route:'note-creation'});
                     setCurrentNote({title:'',content:''})
                     setDirectoryPath([
+                        folderIcon,
                         currentFolder.name,
-                        '/',
+                        backslash,
+                        noteIcon,
                         "New Note"
                     ])
                 } else {
@@ -28,6 +31,7 @@ function MainSection({setRoute, currentFolder, setCurrentNote, setDirectoryPath}
                     });
                 setDirectoryPath(
                     [
+                        noteIcon,
                         "Active Notes"
                     ]
                 )
@@ -52,7 +56,7 @@ function MainSection({setRoute, currentFolder, setCurrentNote, setDirectoryPath}
             <div className="Main-section-item" onClick={()=>router(2)} tabIndex={0} >
                 <VscFolderActive className="icon-storage icon" size={20} />Active Notes
             </div>
-            <div className="Main-section-item disabled" onClick={()=>router(2)} tabIndex={0}>
+            <div className="Main-section-item disabled" tabIndex={0}>
                 <BsDatabaseFillUp className="icon-storage icon" size={20} />Archived Notes
             </div>
 

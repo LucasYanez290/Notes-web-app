@@ -17,6 +17,9 @@
 }
 
 .NavBar-header {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
     margin-top: 15px;
     margin-bottom: 15px;
     padding-left: 10px;
@@ -125,4 +128,24 @@
     background-color: #333339;
     border-radius: 5px;
     cursor: pointer;
+}
+
+.close-menu-icon {
+    display: none;
+}
+
+
+@media (max-width: 1235px) {
+
+    .close-menu-icon {
+        display: inherit;
+    }
+
+    .displayed {
+        display: flex;
+    }
+
+    .hidden {
+        display: none;
+    }
 }
